@@ -3,17 +3,17 @@
 
   `@2017-9-16 21:59:08`
 
-### Install Travis Client (see https://github.com/travis-ci/travis.rb
+#### Install Travis Client (see https://github.com/travis-ci/travis.rb
 ```sh
 >gem install travis -v 1.8.8 --no-rdoc --no-ri # etc...
 ```
-### Go to working directory and login to travis
+#### Go to working directory and login to travis(by github username and pass word
 
 ```sh
 >travis login
 ```
 
-### With setup command, create a template required for deplopy in .travis.yml (answer some questions)
+#### With setup command, create a template required for deplopy in .travis.yml (answer some questions)
 
 ```sh
 >travis setup releases
@@ -22,9 +22,9 @@
 > I created a Personal access tokens, I was about to get misunderstood about what, web search,  
 > currently(?) Setup releases command seemed to automatically add Personal access tokens.
 
-#### github, own account -> You should be able to see token created in Personal access tokens.
+ * github, own account -> You should be able to see token created in Personal access tokens.
 
-### After that, complete the script necessary for deploy in .travis.yml...
+#### After that, complete the script necessary for deploy in .travis.yml...
 
 > In this project it became the following form.
 
