@@ -13,11 +13,55 @@
 >travis login
 ```
 
+#### create `.travis.yml` without `deploy` section
+
+```yml
+language: node_js
+
+node_js:
+  - "12"
+  # - "8"
+  # - "7"
+  # - "6"
+
+# env:
+# - TRAVIS_CI=1
+
+cache:
+  directories:
+  - node_modules
+
+# before_install:
+  # - openssl aes-256-cbc -K $encrypted_3058eddffb79_key -iv $encrypted_3058eddffb79_iv -in travis.ppk.enc -out travis.ppk -d
+  # - npm install -g codecov
+
+install:
+  - yarn install
+
+before_script:
+  - gulp dist
+
+script:
+  - npm run bench
+  - npm test
+
+after_success:
+  # - bash <(curl -s https://codecov.io/bash)
+  - codecov -f coverage/coverage-final.json
+
+before_deploy:
+  - bash scripts/ci-script.sh
+```
+
+
 #### With setup command, create a template required for deplopy in .travis.yml (answer some questions)
 
 ```sh
 >travis setup releases
 ```
+
+ + 📝 If you need to overwrite existing files, add overwrite: true to the deploy section of your .travis.yml
+
 
 > I created a Personal access tokens, I was about to get misunderstood about what, web search,  
 > currently(?) Setup releases command seemed to automatically add Personal access tokens.
