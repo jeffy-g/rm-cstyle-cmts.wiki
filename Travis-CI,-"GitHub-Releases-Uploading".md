@@ -49,5 +49,23 @@ deploy:
     repo: jeffy-g/rm-cstyle-cmts
     all_branches: true
     tags: true
+```
 
+### `@2019-5-26 10:27:47` added
+
+ + この command も使用可能です.
+
+```sh
+> travis encrypt "<GITHUB PASSWORD>" --add deploy.password
+```
+
+```yml
+deploy:
+  provider: releases
+  user: jeffy-g
+  password: "<GITHUB PASSWORD>"  # <- replace by travis client
+  file: "FILE TO UPLOAD"
+  skip_cleanup: true
+  on:
+    tags: true
 ```
