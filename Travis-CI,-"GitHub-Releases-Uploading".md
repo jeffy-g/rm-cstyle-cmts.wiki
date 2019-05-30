@@ -107,7 +107,7 @@ deploy:
 deploy:
   provider: releases
   user: jeffy-g
-  password: "<GITHUB PASSWORD>"  # <- replace by travis client
+  password: "<GITHUB PASSWORD>"  # <- replace by travis cli
   file: "FILE TO UPLOAD"
   skip_cleanup: true
   on:
